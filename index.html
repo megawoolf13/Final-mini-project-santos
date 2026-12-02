@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kape Kuripot | Masarap na Kape, Hindi Masakit sa Bulsa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        kuripot: {
+                            sky: '#B9D8F2',
+                            skyHover: '#A3CBEB',
+                            tint: '#F2F8FD',
+                            soft: '#E4F0FB',
+                            ink: '#0F2942',
+                            slate: '#26435E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-[#26435E] antialiased selection:bg-[#B9D8F2] selection:text-[#0F2942] flex flex-col min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#B9D8F2]/60 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <img
+                        src="image/logo.jpg"
+                        alt="Kape Kuripot Logo"
+                        class="h-12 w-auto max-w-[140px] object-contain bg-transparent mix-blend-multiply"
+                    >
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-[#0F2942] block leading-none">KAPE KURIPOT</span>
+                        <span class="text-[11px] font-semibold text-[#26435E] tracking-wider uppercase">In-Store Coffee Bar</span>
+                    </div>
+                </button>
+
+                <nav class="hidden md:flex items-center gap-1.5 bg-[#F2F8FD] p-1.5 rounded-2xl border border-[#B9D8F2]/60">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 bg-[#B9D8F2] text-[#0F2942] shadow-xs">
+                        Home
+                    </button>
+                    <button onclick="navigateTo('menu')" data-nav="menu" class="nav-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-[#0F2942] hover:bg-white">
+                        Menu (8 Coffees)
+                    </button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-[#0F2942] hover:bg-white">
+                        About Us
+                    </button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-[#0F2942] hover:bg-white">
+                        Visit Us
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex items-center gap-2 bg-[#B9D8F2]/45 text-[#0F2942] px-4 py-2 rounded-full text-xs font-bold border border-[#B9D8F2]">
+                        <i data-lucide="store" class="w-4 h-4 text-[#0F2942]"></i>
+                        <span>In-Store Only • Walk-Ins Welcome</span>
+                    </div>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-[#B9D8F2]/50 text-[#0F2942] hover:bg-[#B9D8F2] focus:outline-none" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-[#B9D8F2]/60 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-[#B9D8F2] text-[#0F2942]">
+                1. Home
+            </button>
+            <button onclick="navigateTo('menu'); toggleMobileMenu()" data-nav="menu" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#0F2942] hover:bg-[#F2F8FD]">
+                2. Menu (8 Coffees)
+            </button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#0F2942] hover:bg-[#F2F8FD]">
+                3. About Us
+            </button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#0F2942] hover:bg-[#F2F8FD]">
+                4. Visit Us & Locations
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <section id="page-home" class="page-view block">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-b from-[#B9D8F2]/45 via-[#F2F8FD] to-white pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-[#B9D8F2]/40">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#B9D8F2] shadow-xs text-[#0F2942] text-xs sm:text-sm font-bold tracking-wide">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#B9D8F2] ring-2 ring-[#0F2942]/30"></span>
+                                IN-STORE ONLY • SIMULA ₱39 LANG
+                            </div>
+                            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-[#0F2942] leading-tight">
+                                Masarap na kape, <span class="underline decoration-[#B9D8F2] decoration-8 underline-offset-4">hindi masakit sa bulsa.</span>
+                            </h1>
+                            <p class="text-[#26435E] text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                Why spend ₱180 on your daily caffeine fix? Drop by <strong>Kape Kuripot</strong> in-store for freshly brewed, rich iced and hot coffees crafted for students, commuters, and budget-savvy coffee lovers.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <button onclick="navigateTo('menu')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#B9D8F2] hover:bg-[#A3CBEB] text-[#0F2942] font-extrabold text-base shadow-md transition-all flex items-center justify-center gap-2 border border-[#0F2942]/10">
+                                    <span>View Our 8 Coffees</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                                <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-[#F2F8FD] text-[#0F2942] font-bold text-base border-2 border-[#B9D8F2] transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-[#0F2942]"></i>
+                                    <span>Find Nearest Store</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#B9D8F2]/60 max-w-md mx-auto lg:mx-0">
+                                <div>
+                                    <p class="font-display font-extrabold text-2xl text-[#0F2942]">₱39</p>
+                                    <p class="text-xs text-[#26435E] font-medium">Starting Price</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-extrabold text-2xl text-[#0F2942]">8</p>
+                                    <p class="text-xs text-[#26435E] font-medium">Signature Coffees</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-extrabold text-2xl text-[#0F2942]">In-Store</p>
+                                    <p class="text-xs text-[#26435E] font-medium">Freshly Poured</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6">
+                            <div class="relative rounded-3xl overflow-hidden bg-[#F2F8FD] border-4 border-white shadow-xl aspect-[4/3] group">
+                                <img
+                                    src="images/hero-matcha.jpg"
+                                    alt="Kape matcha"
+                                    onerror="this.onerror=null; this.src=createPlaceholderSVG(800, 600, 'Kape Kuripot Iced Coffee');"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
+                                <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-md border border-[#B9D8F2] flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-[#B9D8F2] text-[#0F2942] flex items-center justify-center font-display font-extrabold">
+                                        ₱48
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-[#26435E]">In-Store Bestseller</p>
+                                        <p class="text-sm font-extrabold text-[#0F2942]">Kape-Matcha (12oz)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-16 lg:py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-[#B9D8F2]/50 text-xs font-bold uppercase tracking-widest text-[#0F2942]">Bakit Sulit Dito?</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F2942] mt-3">
+                            Pang-mayaman ang lasa, pang-masa ang presyo.
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-8 rounded-3xl bg-[#F2F8FD] border border-[#B9D8F2] hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-2xl bg-[#B9D8F2] text-[#0F2942] flex items-center justify-center mb-5">
+                                <i data-lucide="wallet" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-[#0F2942] mb-2">Walang Overpriced Markup</h3>
+                            <p class="text-[#26435E] text-sm leading-relaxed">
+                                You never pay for delivery markups or pricey mall lounges—just honest, everyday coffee and creamy milk starting at ₱39.
+                            </p>
+                        </div>
+
+                        <div class="p-8 rounded-3xl bg-[#F2F8FD] border border-[#B9D8F2] hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-2xl bg-[#B9D8F2] text-[#0F2942] flex items-center justify-center mb-5">
+                                <i data-lucide="store" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-[#0F2942] mb-2">Strictly In-Store Fresh</h3>
+                            <p class="text-[#26435E] text-sm leading-relaxed">
+                                No delivery or online pickup queues. Walk up to our counter and get your drink poured cold and fresh right in front of you.
+                            </p>
+                        </div>
+
+                        <div class="p-8 rounded-3xl bg-[#F2F8FD] border border-[#B9D8F2] hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-2xl bg-[#B9D8F2] text-[#0F2942] flex items-center justify-center mb-5">
+                                <i data-lucide="clock" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-[#0F2942] mb-2">Mabilisang Counter Service</h3>
+                            <p class="text-[#26435E] text-sm leading-relaxed">
+                                With a focused menu of 8 signature coffees, our baristas serve your cup fast so you never miss your morning class or commute.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-16 bg-[#F2F8FD] border-t border-[#B9D8F2]/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#26435E]">Paborito sa Counter</span>
+                            <h2 class="font-display font-extrabold text-3xl text-[#0F2942] mt-1">Top 3 Kuripot Bestsellers</h2>
+                        </div>
+                        <button onclick="navigateTo('menu')" class="inline-flex items-center gap-2 text-sm font-bold text-[#0F2942] bg-[#B9D8F2] hover:bg-[#A3CBEB] px-5 py-2.5 rounded-xl transition-colors">
+                            <span>See All 8 Coffees</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                        <div class="bg-white rounded-3xl overflow-hidden border border-[#B9D8F2] shadow-xs hover:shadow-lg transition-all flex flex-col">
+                            <div class="aspect-[4/3] bg-[#E4F0FB] overflow-hidden relative">
+                                <img
+                                    src="images/kape-matcha.jpg"
+                                    alt="Kape-Classic"
+                                    onerror="this.onerror=null; this.src=createPlaceholderSVG(600, 450, 'Kape-Matcha');"
+                                    class="w-full h-full object-cover"
+                                >
+                                <span class="absolute top-3 left-3 bg-[#B9D8F2] text-[#0F2942] text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">#1 Bestseller</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start gap-2">
+                                        <h3 class="font-display font-bold text-lg text-[#0F2942]">Kape-Matcha</h3>
+                                        <span class="font-display font-extrabold text-lg text-[#0F2942]">₱48</span>
+                                    </div>
+                                    <p class="text-[#26435E] text-sm mt-2">Smooth everyday coffee mixed with Matcha and cold fresh milk over ice.</p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-[#B9D8F2]/50 flex items-center justify-between text-xs font-bold text-[#0F2942]">
+                                    <span>12oz ₱48 </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-[#B9D8F2]/50">In-Store Only</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white rounded-3xl overflow-hidden border border-[#B9D8F2] shadow-xs hover:shadow-lg transition-all flex flex-col">
+                            <div class="aspect-[4/3] bg-[#E4F0FB] overflow-hidden relative">
+                                <img
+                                    src="images/kape-chocolate.jpg"
+                                    alt="Kape-Chocolate"
+                                    onerror="this.onerror=null; this.src=createPlaceholderSVG(600, 450, 'Kape-Chocolate');"
+                                    class="w-full h-full object-cover"
+                                >
+                                <span class="absolute top-3 left-3 bg-[#B9D8F2] text-[#0F2942] text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">Sweet Favorite</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start gap-2">
+                                        <h3 class="font-display font-bold text-lg text-[#0F2942]">Kape-Chocolate</h3>
+                                        <span class="font-display font-extrabold text-lg text-[#0F2942]">₱38</span>
+                                    </div>
+                                    <p class="text-[#26435E] text-sm mt-2">Creamy sweet Chocolate blended with rich coffee for a balanced sweet kick.</p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-[#B9D8F2]/50 flex items-center justify-between text-xs font-bold text-[#0F2942]">
+                                    <span>12oz ₱38 </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-[#B9D8F2]/50">In-Store Only</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl overflow-hidden border border-[#B9D8F2] shadow-xs hover:shadow-lg transition-all flex flex-col">
+                            <div class="aspect-[4/3] bg-[#E4F0FB] overflow-hidden relative">
+                                <img
+                                    src="images/kape-vanilla.jpg"
+                                    alt="Kape-Vanilla"
+                                    onerror="this.onerror=null; this.src=createPlaceholderSVG(600, 450, 'Kape-Vanilla');"
+                                    class="w-full h-full object-cover"
+                                >
+                                <span class="absolute top-3 left-3 bg-[#B9D8F2] text-[#0F2942] text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">Pinakasulit</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start gap-2">
+                                        <h3 class="font-display font-bold text-lg text-[#0F2942]">Kape-Vanilla</h3>
+                                        <span class="font-display font-extrabold text-lg text-[#0F2942]">₱38</span>
+                                    </div>
+                                    <p class="text-[#26435E] text-sm mt-2">Smooth vanilla-flavored coffee blended with cold fresh milk over ice.</p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-[#B9D8F2]/50 flex items-center justify-between text-xs font-bold text-[#0F2942]">
+                                    <span>12oz ₱38 </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-[#B9D8F2]/50">In-Store Only</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick In-Store Hours Strip -->
+                    <div class="mt-12 rounded-3xl bg-white border-2 border-[#B9D8F2] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+                        <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+                            <div class="w-12 h-12 rounded-2xl bg-[#B9D8F2] text-[#0F2942] flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-[#0F2942]">Open Daily for Walk-In Coffee Runs</h3>
+                                <p class="text-sm text-[#26435E]">Visit any Kape Kuripot branch from 8:00 AM to 7:00 PM. Strictly in-store counter service only.</p>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-[#B9D8F2] hover:bg-[#A3CBEB] text-[#0F2942] font-extrabold text-sm shrink-0 transition-colors">
+                            View Store Branches
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="page-menu" class="page-view hidden">
+            <div class="bg-[#B9D8F2] text-[#0F2942] py-12 sm:py-16 border-b border-[#0F2942]/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#0F2942] text-xs font-extrabold uppercase tracking-wider mb-3 shadow-xs">
+                        <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                        In-Store Counter Menu Only
+                    </span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl">Our 8 Signature Coffees</h1>
+                    <p class="text-[#26435E] mt-3 max-w-2xl mx-auto text-sm sm:text-base font-medium">
+                        Simple, focused, and budget-friendly. Every cup is freshly brewed in-store—no delivery or online pickup available.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                </div>
+
+                <div class="mt-14 rounded-3xl bg-[#F2F8FD] border-2 border-[#B9D8F2] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-[#B9D8F2] text-[#0F2942] flex items-center justify-center shrink-0">
+                            <i data-lucide="info" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-[#0F2942]">In-Store Walk-In Service Only</h3>
+                            <p class="text-sm text-[#26435E]">
+                                We do not offer delivery or online pickup. Visit our counter directly!.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl bg-[#B9D8F2] hover:bg-[#A3CBEB] text-[#0F2942] font-extrabold text-xs shrink-0 transition-colors">
+                        See Store Locations
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-about" class="page-view hidden">
+            <div class="bg-[#F2F8FD] py-12 sm:py-16 border-b border-[#B9D8F2]/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#B9D8F2] text-xs font-extrabold uppercase tracking-widest text-[#0F2942]">Ang Kwento Namin</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-[#0F2942] mt-3">
+                        Big Coffee Flavor on a Small Budget
+                    </h1>
+                    <p class="text-[#26435E] mt-4 max-w-2xl mx-auto text-sm sm:text-base">
+                        How a sky-blue-and-white walk-up coffee bar became the everyday hangout for budget-conscious coffee lovers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6">
+                        <div class="rounded-3xl overflow-hidden aspect-[4/3] bg-[#F2F8FD] border-4 border-white shadow-xl">
+                            <img
+                                src="images/coffee-bar.jpg"
+                                alt="Kape Kuripot Sky Blue and White Coffee Bar"
+                                onerror="this.onerror=null; this.src=createPlaceholderSVG(800, 600, 'Kape Kuripot Coffee Bar');"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#B9D8F2]/50 text-[#0F2942] text-xs font-bold">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                            <span>SMART SPENDING, GREAT COFFEE</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#0F2942]">
+                            Being "Kuripot" isn’t cheap—it’s being practical.
+                        </h2>
+                        <p class="text-[#26435E] leading-relaxed">
+                            Why spend ₱180 to ₱220 every single morning when you can enjoy a balanced, energizing cup starting at ₱38? At <strong>Kape Kuripot</strong>, we keep things simple: an 8-drink core coffee menu, compact walk-in storefronts, and zero delivery markups.
+                        </p>
+                        <p class="text-[#26435E] leading-relaxed">
+                            Every single cup is served strictly in-store so you get maximum freshness, generous ice, and friendly counter service without the extra fees.
+                        </p>
+                        <div class="pt-2 grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-[#F2F8FD] border border-[#B9D8F2]">
+                                <p class="font-display font-extrabold text-xl text-[#0F2942]">8 Focused Classics</p>
+                                <p class="text-xs text-[#26435E] mt-1">Perfected recipes so every cup is consistent and fast.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#F2F8FD] border border-[#B9D8F2]">
+                                <p class="font-display font-extrabold text-xl text-[#0F2942]">In-Store Only</p>
+                                <p class="text-xs text-[#26435E] mt-1">Walk-in service keeps our prices low all year round.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="rounded-3xl bg-[#B9D8F2] text-[#0F2942] p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-[#26435E]">Everyday Coffee</span>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-2">Simple, Accessible & Budget-Friendly</h3>
+                            <p class="text-[#0F2942]/90 text-sm sm:text-base mt-3 leading-relaxed">
+                                Freshly served cups made to keep your daily caffeine fix simple, accessible, and budget-friendly—so you can enjoy a satisfying drink any day of the week.
+                            </p>
+                        </div>
+                        <div class="mt-6 rounded-2xl overflow-hidden aspect-[16/9] bg-white border-2 border-white">
+                            <img
+                                src="images/stock-image.jpg"
+                                alt="Everyday Coffee at Kape Kuripot"
+                                onerror="this.onerror=null; this.src=createPlaceholderSVG(800, 450, 'Everyday Coffee');"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-[#F2F8FD] border-2 border-[#B9D8F2] p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-[#26435E]">Our Promise</span>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0F2942] mt-2">Student & Commuter Friendly</h3>
+                            <p class="text-[#26435E] text-sm sm:text-base mt-3 leading-relaxed">
+                                Whether you are reviewing for midterms, heading to the office, or taking an afternoon break, our doors are open for quick walk-in orders.
+                            </p>
+                        </div>
+                        <div class="mt-6 rounded-2xl overflow-hidden aspect-[16/9] bg-white border-2 border-[#B9D8F2]">
+                            <img
+                                src="images/store-counter.jpg"
+                                alt="Kape Kuripot Store Counter"
+                                onerror="this.onerror=null; this.src=createPlaceholderSVG(800, 450, 'Kape Kuripot Store Counter');"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-contact" class="page-view hidden">
+            <div class="bg-[#B9D8F2] text-[#0F2942] py-12 sm:py-16 border-b border-[#0F2942]/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white text-[#0F2942] text-xs font-extrabold uppercase tracking-wider mb-3 shadow-xs">
+                        In-Store Only • Walk-Ins Welcome
+                    </span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl">Visit Kape Kuripot</h1>
+                    <p class="text-[#26435E] mt-3 max-w-2xl mx-auto text-sm sm:text-base font-medium">
+                        We operate strictly in-store—no delivery or online pickup available. Drop by any of our branches below!
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <h2 class="font-display font-extrabold text-2xl text-[#0F2942] mb-6">Our Stores</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <div class="rounded-3xl bg-white border-2 border-[#B9D8F2] shadow-xs overflow-hidden flex flex-col">
+                        <div class="aspect-[16/10] bg-[#F2F8FD]">
+                            <img
+                                src="images/branch-united-nations.jpg"
+                                alt="Kape Kuripot Adamson Branch"
+                                onerror="this.onerror=null; this.src=createPlaceholderSVG(800, 500, 'United Nations Ave. Branch');"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-6 space-y-3 flex-grow">
+                            <span class="px-3 py-1 rounded-full bg-[#B9D8F2] text-[#0F2942] text-xs font-extrabold">In-Store Only</span>
+                            <h3 class="font-display font-bold text-xl text-[#0F2942]">United Nations Ave., Manila</h3>
+                            <p class="text-sm text-[#26435E] flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-[#0F2942] shrink-0 mt-0.5"></i>
+                                <span>Adamson University Walkway</span>
+                            </p>
+                            <p class="text-sm text-[#26435E] flex items-center gap-2.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-[#0F2942] shrink-0"></i>
+                                <span>Mon-Sat: 8:00 AM – 7:00 PM</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-white border-2 border-[#B9D8F2] shadow-xs overflow-hidden flex flex-col">
+                        <div class="aspect-[16/10] bg-[#F2F8FD]">
+                            <img
+                                src="images/branch-caloocan.jpg"
+                                alt="Kape Kuripot Makati Branch"
+                                onerror="this.onerror=null; this.src=createPlaceholderSVG(800, 500, 'Dela Rosa Makati Branch');"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-6 space-y-3 flex-grow">
+                            <span class="px-3 py-1 rounded-full bg-[#B9D8F2] text-[#0F2942] text-xs font-extrabold">Express Bar • In-Store Only</span>
+                            <h3 class="font-display font-bold text-xl text-[#0F2942]">Rizal Ave Entrance, Victory Plaza Caloocan</h3>
+                            <p class="text-sm text-[#26435E] flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-[#0F2942] shrink-0 mt-0.5"></i>
+                                <span>Victory Plaza</span>
+                            </p>
+                            <p class="text-sm text-[#26435E] flex items-center gap-2.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-[#0F2942] shrink-0"></i>
+                                <span>Mon-Sat: 8:00 AM – 7:00 PM</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-white border-2 border-[#B9D8F2] shadow-xs overflow-hidden flex flex-col">
+                        <div class="aspect-[16/10] bg-[#F2F8FD]">
+                            <img
+                                src="images/branch-ust.jpg"
+                                alt="Kape Kuripot Ust Branch"
+                                onerror="this.onerror=null; this.src=createPlaceholderSVG(800, 500, 'Katipunan Ave. Branch');"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-6 space-y-3 flex-grow">
+                            <span class="px-3 py-1 rounded-full bg-[#B9D8F2] text-[#0F2942] text-xs font-extrabold">Campus Corner • In-Store Only</span>
+                            <h3 class="font-display font-bold text-xl text-[#0F2942]">1353 Dapitan St 1015 Manila Metro Manila </h3>
+                            <p class="text-sm text-[#26435E] flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-[#0F2942] shrink-0 mt-0.5"></i>
+                                <span>Ust Branch</span>
+                            </p>
+                            <p class="text-sm text-[#26435E] flex items-center gap-2.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-[#0F2942] shrink-0"></i>
+                                <span>Mon-Sat: 8:00 AM – 7:00 PM</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-[#F2F8FD] p-6 sm:p-8 border-2 border-[#B9D8F2] flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-1 text-center md:text-left">
+                        <h3 class="font-display font-extrabold text-xl text-[#0F2942]">Walk-In Counter Service Only</h3>
+                        <p class="text-sm text-[#26435E]">Drop by any branch during store hours for affordable, everyday coffee served fresh at the counter.</p>
+                    </div>
+                    <button onclick="navigateTo('menu')" class="px-6 py-3 rounded-xl bg-[#B9D8F2] hover:bg-[#A3CBEB] text-[#0F2942] font-extrabold text-sm shrink-0 transition-colors">
+                        View All 8 Drinks
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#B9D8F2] text-[#0F2942] pt-14 pb-8 border-t border-[#0F2942]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-[#0F2942]/15">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img
+                            src="images/logo.jpg"
+                            alt="Kape Kuripot Logo"
+                            class="h-11 w-auto max-w-[130px] object-contain bg-transparent mix-blend-multiply"
+                        >
+                        <span class="font-display font-extrabold text-xl tracking-tight text-[#0F2942]">KAPE KURIPOT</span>
+                    </div>
+                    <p class="text-[#26435E] text-sm max-w-md leading-relaxed font-medium">
+                        Masarap na kape, hindi masakit sa bulsa. Serving 8 signature budget coffees strictly in-store—no delivery or online pickup service.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-extrabold text-sm uppercase tracking-wider text-[#0F2942] mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm font-semibold text-[#26435E]">
+                        <li><button onclick="navigateTo('home')" class="hover:text-[#0F2942] transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('menu')" class="hover:text-[#0F2942] transition-colors">Menu (8 Coffees)</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-[#0F2942] transition-colors">About Us</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-[#0F2942] transition-colors">Visit Us & Locations</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-extrabold text-sm uppercase tracking-wider text-[#0F2942] mb-4">Store Hours</h4>
+                    <ul class="space-y-2 text-xs font-semibold text-[#26435E]">
+                        <li>España Blvd., Manila: 8AM – 7PM</li>
+                        <li>Dela Rosa, Makati: 8AM – 7PM</li>
+                        <li>Katipunan Ave., QC: 8AM – 7PM</li>
+                        <li class="pt-1 text-[#0F2942] font-bold">In-Store Counter Only</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs font-semibold text-[#26435E] gap-4">
+                <p>© 2026 Kape Kuripot. All rights reserved.</p>
+                <p>In-Store Only • Walk-Ins Welcome</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function createPlaceholderSVG(width, height, label) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+                <rect width="100%" height="100%" fill="#E4F0FB"/>
+                <circle cx="${width / 2}" cy="${height / 2 - 22}" r="28" fill="#B9D8F2"/>
+                <text x="50%" y="${height / 2 + 28}" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0F2942" text-anchor="middle">${label}</text>
+            </svg>`;
+            return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+        }
+
+        const EIGHT_COFFEES = [
+            {
+                id: 1,
+                name: "Kape-Matcha",
+                price12: 48,
+                badge: "#1 Bestseller",
+                img: "images/kape-matcha.jpg",
+                desc: "Earthy matcha meets budget-friendly chill."
+            },
+            {
+                id: 2,
+                name: "Kape-Chocolate",
+                price12: 38,
+                badge: "Sweet Favorite",
+                img: "images/kape-chocolate.jpg",
+                desc: "Rich choco vibes for less."
+            },
+            {
+                id: 3,
+                name: "Kape-Vanilla",
+                price12: 38,
+                badge: "Pinakasulit",
+                img: "images/kape-vanilla.jpg",
+                desc: "Cozy vanilla sweetness on a friendly budget."
+            },
+            {
+                id: 4,
+                name: "Kape-Hazelnut",
+                price12: 48,
+                badge: "Nutty & Cozy",
+                img: "images/kape-hazelnut.jpg",
+                desc: "Extra milky iced coffee with a mellow, comforting finish."
+            },
+            {
+                id: 5,
+                name: "Kape-Latte",
+                price12: 48,
+                badge: "Classic Pick",
+                img: "images/kape-latte.jpg",
+                desc: "Classic daily go-to, zero guilt."
+            },
+            {
+                id: 6,
+                name: "Kape-Cinnamon",
+                price12: 48,
+                badge: "Warm Spice",
+                img: "images/kape-cinnamon.jpg",
+                desc: "Full-bodied coffee blended with rich cocoa and chilled milk."
+            },
+            {
+                id: 7,
+                name: "Kape-Caramel",
+                price12: 48,
+                badge: "Fan Favorite",
+                img: "images/kape-caramel.jpg",
+                desc: "Chilled coffee infused with gentle vanilla sweetness and fresh milk."
+            },
+            {
+                id: 8,
+                name: "Kape-Sea-Salt",
+                price12: 48,
+                badge: "Crowd Favorite",
+                img: "images/kape-seasalt.jpg",
+                desc: "Sweet, salty, smooth—kuripot approved."
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderMenu();
+
+            const initialHash = window.location.hash.replace('#', '');
+            if (['home', 'menu', 'about', 'contact'].includes(initialHash)) {
+                navigateTo(initialHash, false);
+            }
+        });
+
+        function navigateTo(pageId, updateHash = true) {
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            });
+
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('block');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 bg-[#B9D8F2] text-[#0F2942] shadow-xs';
+                } else {
+                    btn.className = 'nav-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-[#0F2942] hover:bg-white';
+                }
+            });
+
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-[#B9D8F2] text-[#0F2942]';
+                } else {
+                    btn.className = 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#0F2942] hover:bg-[#F2F8FD]';
+                }
+            });
+
+            if (updateHash) {
+                window.history.replaceState(null, '', `#${pageId}`);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+
+            grid.innerHTML = EIGHT_COFFEES.map(item => `
+                <div class="bg-white rounded-3xl overflow-hidden border-2 border-[#B9D8F2]/70 shadow-xs hover:shadow-md transition-all flex flex-col">
+                    <div class="aspect-[4/3] bg-[#F2F8FD] relative overflow-hidden">
+                        <img
+                            src="${item.img}"
+                            alt="${item.name}"
+                            onerror="this.onerror=null; this.src=createPlaceholderSVG(600, 450, '${item.name}');"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        >
+                        <span class="absolute top-3 left-3 bg-[#B9D8F2] text-[#0F2942] text-[11px] font-extrabold px-3 py-1 rounded-full shadow-xs">
+                            ${item.badge}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-display font-bold text-base text-[#0F2942] leading-snug">${item.id}. ${item.name}</h3>
+                                <span class="font-display font-extrabold text-lg text-[#0F2942] shrink-0">₱${item.price12}</span>
+                            </div>
+                            <p class="text-[#26435E] text-xs mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-[#B9D8F2]/50 flex items-center justify-between text-xs font-bold text-[#0F2942]">
+                            <span>12oz ₱${item.price12}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#F2F8FD] border border-[#B9D8F2] text-[11px]">In-Store</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
